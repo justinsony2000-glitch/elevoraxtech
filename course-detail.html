@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details — Elevorax</title>
+  <meta name="description"
+    content="Detailed curriculum, tech stack, and highlights for Elevorax's Industry-Ready Developer Programs.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --g: #3D6053;
+      /* User's deep forest-green button color for perfect contrast and readability */
+      --g-sage: #919F73;
+      /* Muted sage-green for secondary elements and badges */
+      --ink: #2E302B;
+      /* Palette: Soft warm charcoal-green text for headers */
+      --grey: #7C7E75;
+      /* Palette: Muted warm-grey for captions and secondary text */
+      --border: rgba(179, 163, 152, 0.25);
+      /* Palette: Beautiful organic borders using #B3A398 */
+      --bg: #ffffff;
+      /* Base color is white as required! */
+      --fg: #3D3F39;
+      /* Palette: Warm charcoal-grey body text, very soft and readable */
+      --card: #F8FAF5;
+      /* Palette: Soft tinted cream-green card background matching #D7E4C0 / #C6DCBA */
+      --nav-bg: linear-gradient(135deg, rgb(77, 122, 104) 0%, rgb(27, 61, 64) 100%);
+      /* Solid white navbar -> dark green gradient */
+      --pill-bg: #EAEFDF;
+      /* Palette: Soft green-cream pill background matching #D7E4C0 */
+      --radius: 16px;
+      --touch-min: 44px;
+      --content-max: 1200px;
+      --pad-x: clamp(14px, 4.2vw, 52px);
+      --nav-h: clamp(56px, 12vw, 76px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Manrope', sans-serif !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      font-size: clamp(0.95rem, .35vw + .9rem, 1.05rem);
+      line-height: 1.55;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a,
+    button {
+      touch-action: manipulation;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top, 0px) max(var(--pad-x), env(safe-area-inset-right, 0px)) 0 max(var(--pad-x), env(safe-area-inset-left, 0px));
+      min-height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+      background: var(--nav-bg);
+      border-bottom: 1.5px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      height: clamp(32px, 8vw, 54px);
+      width: auto;
+      object-fit: contain;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      min-height: var(--touch-min);
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--fg);
+      text-decoration: none;
+      transition: border-color .2s, transform .15s;
+
+    }
+
+    .btn-back:hover {
+      border-color: var(--g);
+      transform: translateY(-2px);
+    }
+
+    /* ─── TAB BAR ─── */
+    .tab-bar {
+      position: sticky;
+      top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+      z-index: 400;
+      background: var(--bg);
+      border-bottom: 1.5px solid var(--border);
+      padding: 0 var(--pad-x);
+      display: flex;
+      gap: 0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      max-width: 260px;
+      padding: 14px 20px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(13px, 2.5vw, 15px);
+      font-weight: 600;
+      color: var(--grey);
+      cursor: pointer;
+      transition: color .2s, border-color .2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      color: var(--fg);
+      border-bottom-color: var(--g);
+    }
+
+    .tab-btn:hover {
+      color: var(--fg);
+    }
+
+    .tab-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      background: rgba(61, 96, 83, .15);
+      color: var(--g);
+    }
+
+    /* ─── HERO ─── */
+    .detail-hero {
+      padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 52px + 53px);
+      /* nav + tabbar */
+      padding-bottom: 48px;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+      max-width: var(--content-max);
+      margin: 0 auto;
+      animation: fadeUp .5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      background: rgba(61, 96, 83, .15);
+      color: var(--g);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .detail-hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 5vw + .5rem, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1.2px;
+      margin-bottom: 18px;
+    }
+
+    .detail-hero .tagline {
+      font-size: clamp(1rem, .4vw + .98rem, 1.2rem);
+      color: var(--grey);
+      max-width: 760px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    /* ─── META GRID ─── */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .meta-item {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-item .lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--grey);
+    }
+
+    .meta-item .val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    /* ─── CONTENT GRID ─── */
+    .detail-content {
+      padding-top: 32px;
+      padding-bottom: 80px;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media (min-width:900px) {
+      .detail-content {
+        grid-template-columns: 1.65fr 1fr;
+      }
+    }
+
+    /* ─── CURRICULUM TIMELINE ─── */
+    .curriculum-wrap h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.4rem, 2.5vw + .5rem, 2rem);
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-week {
+      position: relative;
+      margin-bottom: 36px;
+      animation: fadeUp .4s ease both;
+    }
+
+    .timeline-week::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--g);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(57, 255, 117, .2);
+    }
+
+    .week-lbl {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--g);
+      margin-bottom: 6px;
+    }
+
+    .timeline-week h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .timeline-week p {
+      font-size: 13.5px;
+      color: var(--grey);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .curr-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .curr-items li {
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .curr-items li::before {
+      content: '✓';
+      color: var(--g);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .side-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .side-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 4px 12px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg);
+    }
+
+    .highlights-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .highlight-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .hi-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hi-text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .hi-text span {
+      font-size: 12.5px;
+      color: var(--grey);
+      line-height: 1.5;
+    }
+
+    /* ─── CTA CARD ─── */
+    .cta-card {
+      background: var(--ink);
+      color: white;
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .cta-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cta-card p {
+      font-size: 13px;
+      color: white;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .btn-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--touch-min);
+      padding: 12px 24px;
+      background: var(--g);
+      color: white;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: filter .2s, transform .15s, box-shadow .2s;
+    }
+
+    .btn-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(61, 96, 83, .35);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: linear-gradient(135deg, #4d7a68 0%, #1b3d40 100%);
+      padding: clamp(36px, 5vw, 56px) var(--pad-x) max(28px, env(safe-area-inset-bottom, 0px));
+      color: rgba(255, 255, 255, .75);
+      text-align: center;
+      font-size: 12.5px;
+    }
+
+    footer p+p {
+      margin-top: 8px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .5);
+    }
+
+    /* ─── HIDDEN PANEL ─── */
+    .course-panel {
+      display: none;
+    }
+
+    .course-panel.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ NAV ══ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo-wrap">
+        <img class="logo-mark" src="/elevorax_logo_transparent_trimmed.png" alt="Elevorax">
+      </a>
+      <div class="nav-actions">
+        <a href="index.html#courses" class="btn-back">← Courses</a>
+        <a href="index.html#home" class="btn-back">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ TAB BAR ══ -->
+  <div class="tab-bar">
+    <button class="tab-btn" id="tab-java" onclick="switchCourse('java')">
+      <span class="tab-badge">Java</span>
+      Industry-Ready Program
+    </button>
+    <button class="tab-btn" id="tab-python" onclick="switchCourse('python')">
+      <span class="tab-badge">Python</span>
+      Industry-Ready Program
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       JAVA PANEL
+  ══════════════════════════════════════ -->
+  <div id="panel-java" class="course-panel">
+
+    <header class="detail-hero">
+      <div class="hero-badge">Java Powered</div>
+      <h1>Industry-Ready<br>Java Developer Program</h1>
+      <p class="tagline">Master the enterprise technology stack that powers the modern web. Learn OOP, database
+        modelling, secure API design, full-stack React integration, and cloud-native deployment — all under real
+        industry-mentor guidance.</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="lbl">Duration</span><span class="val">4 Months</span></div>
+        <div class="meta-item"><span class="lbl">Schedule</span><span class="val">Weekdays + Weekends</span></div>
+        <div class="meta-item"><span class="lbl">Format</span><span class="val">100% Offline</span></div>
+        <div class="meta-item"><span class="lbl">Batch Size</span><span class="val">Max 15 Seats</span></div>
+      </div>
+    </header>
+
+    <main class="detail-content">
+      <!-- CURRICULUM -->
+      <section class="curriculum-wrap">
+        <h2>Week-by-Week Curriculum</h2>
+        <div class="timeline">
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 1 – 2</div>
+            <h3>Foundations &amp; Developer Mindset</h3>
+            <p>Solidify your computer-science fundamentals, clean-coding practices, and Git-based collaborative
+              workflows. Master HTML5 semantic structure, vanilla CSS responsive layouts, and core programming paradigms
+              before writing a single line of Java.</p>
+            <ul class="curr-items">
+              <li>Algorithmic problem-solving &amp; programming fundamentals</li>
+              <li>Collaborative version control with Git &amp; GitHub</li>
+              <li>HTML5 semantic layout + responsive CSS3 styling</li>
+              <li>Clean architecture &amp; industry code-style guidelines</li>
+            </ul>
+          </div>
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 3 – 6</div>
+            <h3>Core Java &amp; Backend Architecture</h3>
+            <p>Deep-dive into the Java platform: OOP design patterns, Collections, Streams, and exception handling.
+              Build robust REST APIs with Spring Boot, secure endpoints with JWT, and write performant
+              relational-database queries.</p>
+            <ul class="curr-items">
+              <li>OOP &amp; design patterns (SOLID, Factory, Singleton)</li>
+              <li>REST API design using Spring Boot</li>
+              <li>Secure authentication: JWT &amp; Role-Based Access Control</li>
+              <li>Relational DB modelling: MySQL, Hibernate, Spring Data JPA</li>
+              <li>Unit testing with JUnit &amp; Mockito</li>
+            </ul>
+          </div>
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 7 – 10</div>
+            <h3>Frontend &amp; Full-Stack Integration</h3>
+            <p>Connect your backend to a polished React UI. Manage global state with Redux Toolkit, call APIs with
+              Axios, and style production-quality components with Tailwind CSS.</p>
+            <ul class="curr-items">
+              <li>React hooks &amp; functional component architecture</li>
+              <li>Connecting UI state to backend REST APIs via Axios</li>
+              <li>Global state management (Redux Toolkit / Context API)</li>
+              <li>Premium component styling with Tailwind CSS</li>
+              <li>Full-stack local builds &amp; end-to-end debugging</li>
+            </ul>
+          </div>
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 11 – 13</div>
+            <h3>AI Integration &amp; Advanced Concepts</h3>
+            <p>Equip your apps with modern AI: integrate OpenAI APIs, implement vector databases for semantic search,
+              and build AI-powered features inside Java Spring services.</p>
+            <ul class="curr-items">
+              <li>Integrating OpenAI generative models from Java</li>
+              <li>Retrieval-Augmented Generation (RAG) fundamentals</li>
+              <li>Vector data search with Pinecone / pgvector</li>
+              <li>Performance caching with Redis</li>
+            </ul>
+          </div>
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 14 – 15</div>
+            <h3>Live Enterprise Project &amp; Cloud DevOps</h3>
+            <p>Build a production-grade e-commerce or fintech platform inside a simulated team environment. Containerise
+              with Docker and deploy to AWS EC2 via automated CI/CD pipelines.</p>
+            <ul class="curr-items">
+              <li>Full e-commerce platform with live checkout integrations</li>
+              <li>Docker containerisation for cross-environment stability</li>
+              <li>Production deployment on AWS EC2 / Elastic Beanstalk</li>
+              <li>GitHub Actions CI/CD pipelines</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+        <div class="side-card">
+          <h3>Tech Stack</h3>
+          <div class="stack-pills">
+            <span class="pill">Java</span>
+            <span class="pill">Spring Boot</span>
+            <span class="pill">Spring Security</span>
+            <span class="pill">React.js</span>
+            <span class="pill">MySQL</span>
+            <span class="pill">Hibernate</span>
+            <span class="pill">JPA</span>
+            <span class="pill">Tailwind CSS</span>
+            <span class="pill">Redux Toolkit</span>
+            <span class="pill">OpenAI API</span>
+            <span class="pill">AWS Cloud</span>
+            <span class="pill">Docker</span>
+            <span class="pill">Redis</span>
+            <span class="pill">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>Course Highlights</h3>
+          <ul class="highlights-list">
+            <li class="highlight-item">
+              <div class="hi-icon">👥</div>
+              <div class="hi-text"><strong>Personalised Coaching</strong><span>Max 15 seats — every student gets real
+                  attention, daily feedback, and interactive reviews.</span></div>
+            </li>
+            <li class="highlight-item">
+              <div class="hi-icon">🏭</div>
+              <div class="hi-text"><strong>Industry-Led Guidance</strong><span>Learn directly from engineers at TCS,
+                  Zoho, Infosys &amp; high-growth startups.</span></div>
+            </li>
+            <li class="highlight-item">
+              <div class="hi-icon">🔨</div>
+              <div class="hi-text"><strong>Live Production Portfolio</strong><span>Deploy real apps publicly — give
+                  interviewers working code, not slides.</span></div>
+            </li>
+            <li class="highlight-item">
+              <div class="hi-icon">🏢</div>
+              <div class="hi-text"><strong>Agile Office Environment</strong><span>Standups, sprints, code reviews — real
+                  workplace habits from day one.</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cta-card">
+          <h3>Ready to Start?</h3>
+          <p>Book a free 1-on-1 demo session at our Palakkad campus. Meet the team, tour the classroom, and plan your
+            roadmap.</p>
+          <a href="index.html#contact" class="btn-cta">Book Free Demo Now</a>
+        </div>
+
+      </aside>
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PYTHON PANEL
+  ══════════════════════════════════════ -->
+  <div id="panel-python" class="course-panel">
+
+    <header class="detail-hero">
+      <div class="hero-badge">Python Powered</div>
+      <h1>Industry-Ready<br>Python Developer Program</h1>
+      <p class="tagline">Harness clean backend automation, lightning-fast API layers, and cutting-edge AI integrations.
+        Master FastAPI, database modelling, secure OAuth2, dynamic frontend frameworks, and cloud-native AI-agent
+        architectures.</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="lbl">Duration</span><span class="val">4 Months</span></div>
+        <div class="meta-item"><span class="lbl">Schedule</span><span class="val">Weekdays + Weekends</span></div>
+        <div class="meta-item"><span class="lbl">Format</span><span class="val">100% Offline</span></div>
+        <div class="meta-item"><span class="lbl">Batch Size</span><span class="val">Max 15 Seats</span></div>
+      </div>
+    </header>
+
+    <main class="detail-content">
+      <!-- CURRICULUM -->
+      <section class="curriculum-wrap">
+        <h2>Week-by-Week Curriculum</h2>
+        <div class="timeline">
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 1 – 2</div>
+            <h3>Foundations &amp; Developer Mindset</h3>
+            <p>Build strong fundamentals: algorithmic thinking, Git workflows, semantic HTML, and responsive CSS —
+              before writing a single line of Python.</p>
+            <ul class="curr-items">
+              <li>Algorithmic problem-solving &amp; programming fundamentals</li>
+              <li>Collaborative version control with Git &amp; GitHub</li>
+              <li>HTML5 semantic layout + responsive CSS3 styling</li>
+              <li>Clean architecture &amp; industry code-style guidelines</li>
+            </ul>
+          </div>
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 3 – 6</div>
+            <h3>Python Core &amp; High-Performance API Design</h3>
+            <p>Master Python's advanced features: decorators, asyncio, OOP, and typing. Design high-performance REST
+              APIs with FastAPI, validate data with Pydantic, secure endpoints with OAuth2, and manage databases via
+              SQLModel and Alembic.</p>
+            <ul class="curr-items">
+              <li>Advanced Python: decorators, asyncio, type hints, dataclasses</li>
+              <li>High-performance API design with FastAPI</li>
+              <li>Pydantic schema validation &amp; robust request parsing</li>
+              <li>PostgreSQL modelling with SQLModel &amp; Alembic migrations</li>
+              <li>Automated testing with Pytest</li>
+            </ul>
+          </div>
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 7 – 10</div>
+            <h3>Frontend &amp; Full-Stack Integration</h3>
+            <p>Build polished React frontends, synchronise UI state with your FastAPI backend, and style
+              production-quality components with Tailwind CSS.</p>
+            <ul class="curr-items">
+              <li>React hooks &amp; functional component architecture</li>
+              <li>Connecting UI state to FastAPI endpoints via Axios</li>
+              <li>Global state management (Redux Toolkit / Context API)</li>
+              <li>Premium component styling with Tailwind CSS</li>
+              <li>Full-stack local builds &amp; end-to-end debugging</li>
+            </ul>
+          </div>
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 11 – 13</div>
+            <h3>AI Integrations &amp; Agent Development</h3>
+            <p>Supercharge applications with generative AI: OpenAI APIs, semantic vector indexing, custom RAG agents,
+              and open-weight LLM deployment.</p>
+            <ul class="curr-items">
+              <li>Connecting OpenAI models &amp; fine-tuning parameters</li>
+              <li>Vector datastores: Pinecone, pgvector, ChromaDB</li>
+              <li>Building custom Retrieval-Augmented Generation (RAG) agents</li>
+              <li>Advanced prompt engineering &amp; AI function-calling</li>
+            </ul>
+          </div>
+
+          <div class="timeline-week">
+            <div class="week-lbl">Week 14 – 15</div>
+            <h3>Simulated Team Project &amp; Cloud Deployment</h3>
+            <p>Develop an AI-integrated SaaS platform in a collaborative team setup. Containerise your stack with Docker
+              and set up continuous delivery to AWS.</p>
+            <ul class="curr-items">
+              <li>Full-stack AI SaaS dashboard with real user workflows</li>
+              <li>Docker containerisation for FastAPI + React</li>
+              <li>Production deployment on AWS ECS / EC2</li>
+              <li>GitHub Actions CI/CD deployment pipelines</li>
+            </ul>
+          </div>
+
+
+
+        </div>
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+        <div class="side-card">
+          <h3>Tech Stack</h3>
+          <div class="stack-pills">
+            <span class="pill">Python</span>
+            <span class="pill">FastAPI</span>
+            <span class="pill">Pydantic</span>
+            <span class="pill">React.js</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">SQLModel</span>
+            <span class="pill">SQLAlchemy</span>
+            <span class="pill">Tailwind CSS</span>
+            <span class="pill">Redux Toolkit</span>
+            <span class="pill">OpenAI API</span>
+            <span class="pill">LangChain</span>
+            <span class="pill">Pinecone</span>
+            <span class="pill">AWS Cloud</span>
+            <span class="pill">Docker</span>
+            <span class="pill">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>Course Highlights</h3>
+          <ul class="highlights-list">
+            <li class="highlight-item">
+              <div class="hi-icon">👥</div>
+              <div class="hi-text"><strong>Personalised Coaching</strong><span>Max 15 seats — every student gets real
+                  attention, daily feedback, and interactive reviews.</span></div>
+            </li>
+            <li class="highlight-item">
+              <div class="hi-icon">🏭</div>
+              <div class="hi-text"><strong>Industry-Led Guidance</strong><span>Learn from engineers at TCS, Zoho,
+                  Freshworks &amp; AI-first startups.</span></div>
+            </li>
+            <li class="highlight-item">
+              <div class="hi-icon">🔨</div>
+              <div class="hi-text"><strong>Live Production Portfolio</strong><span>Deploy real apps publicly — give
+                  interviewers working code, not slides.</span></div>
+            </li>
+            <li class="highlight-item">
+              <div class="hi-icon">🏢</div>
+              <div class="hi-text"><strong>Agile Office Environment</strong><span>Standups, sprints, code reviews — real
+                  workplace habits from day one.</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cta-card">
+          <h3>Ready to Start?</h3>
+          <p>Book a free 1-on-1 demo session at our Palakkad campus. Meet the team, tour the classroom, and plan your
+            roadmap.</p>
+          <a href="index.html#contact" class="btn-cta">📅 Book Free Demo Now</a>
+        </div>
+
+      </aside>
+    </main>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <p>© 2026 Elevorax. All rights reserved. Built with ❤️ in Kerala.</p>
+    <p>*Placement support provided. Results vary by individual effort and market conditions.</p>
+  </footer>
+
+  <script>
+    // ── Read ?course= from URL, default to java ──
+    function getParam() {
+      return new URLSearchParams(location.search).get('course') || 'java';
+    }
+
+    function switchCourse(id) {
+      // hide all panels
+      document.querySelectorAll('.course-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      // show selected
+      document.getElementById('panel-' + id).classList.add('active');
+      document.getElementById('tab-' + id).classList.add('active');
+
+      // Hide tab bar entirely to focus solely on the corresponding course
+      const tabBar = document.querySelector('.tab-bar');
+      if (tabBar) {
+        tabBar.style.display = 'none';
+      }
+
+      // update URL without reload
+      const url = new URL(location.href);
+      url.searchParams.set('course', id);
+      history.replaceState({}, '', url);
+
+      // update page title
+      const names = { java: 'Java Developer Program', python: 'Python Developer Program' };
+      document.title = names[id] + ' — Elevorax';
+
+      // Re-measure offsets after panel swaps
+      adjustHeroPadding();
+
+      // Stagger animate the timeline weeks in the newly active panel
+      const weeks = document.querySelectorAll('#panel-' + id + ' .timeline-week');
+      weeks.forEach((w, i) => {
+        w.style.opacity = '0';
+        w.style.transform = 'translateY(18px)';
+        setTimeout(() => {
+          w.style.transition = 'opacity .45s ease, transform .45s ease';
+          w.style.opacity = '1';
+          w.style.transform = 'translateY(0)';
+        }, 80 + i * 70);
+      });
+
+      // scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── Dynamically set hero padding-top based on actual nav + tab-bar heights ──
+    function adjustHeroPadding() {
+      const nav = document.querySelector('nav');
+      const tabBar = document.querySelector('.tab-bar');
+      const heroes = document.querySelectorAll('.detail-hero');
+      if (!nav || !tabBar) return;
+      const offset = nav.offsetHeight + tabBar.offsetHeight + 24; // 24px breathing room
+      heroes.forEach(h => h.style.paddingTop = offset + 'px');
+    }
+
+    // ── Run on load & resize ──
+    window.addEventListener('DOMContentLoaded', () => {
+      switchCourse(getParam());
+    });
+    window.addEventListener('resize', adjustHeroPadding);
+  </script>
+</body>
+
+</html>
